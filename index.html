@@ -1,0 +1,87 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AI Study Planner | Smart Dashboard</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>
+      <img src="logo.jpg" alt="Study Planner Logo" class="logo-img">
+      AI Study Planner · Smart Dashboard
+    </h1>
+    <div class="mode-toggle" id="darkModeToggle">
+      <span>🌙</span> <span>Dark / Light</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- TASK MANAGER CARD -->
+    <div class="card">
+      <h2><i>✅</i> Task Manager</h2>
+      <div class="task-input-group">
+        <input type="text" id="newTaskInput" placeholder="Write a study task... e.g., 'Review ML chapter'" autocomplete="off">
+        <button id="addTaskBtn">+ Add Task</button>
+      </div>
+      <div class="task-list" id="taskListContainer">
+        <!-- dynamic tasks -->
+      </div>
+    </div>
+
+    <!-- DAILY STUDY GOALS -->
+    <div class="card">
+      <h2><i>🎯</i> Daily Study Goals</h2>
+      <div class="goal-stats">
+        <div style="display: flex; justify-content: space-between;">
+          <span>📖 Today's progress</span>
+          <span class="minutes-badge" id="progressMinutesDisplay">0 min</span>
+        </div>
+        <div class="goal-progress">
+          <div class="goal-fill" id="goalFillBar"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+          <span>🎯 Goal: <span id="goalValueDisplay">120</span> min</span>
+          <span id="goalPercentage">0%</span>
+        </div>
+      </div>
+      <div class="goal-control">
+        <label>Set daily goal (min):</label>
+        <input type="number" id="goalInput" min="1" max="600" value="120" step="5">
+        <button id="updateGoalBtn">Update</button>
+      </div>
+      <div style="margin-top: 14px; font-size: 0.8rem; background: var(--timer-bg); padding: 8px; border-radius: 20px;">
+        💡 Complete Pomodoro study sessions → +25 min each towards today's goal.
+      </div>
+    </div>
+
+    <!-- POMODORO TIMER -->
+    <div class="card">
+      <h2><i>🍅</i> Pomodoro Timer</h2>
+      <div class="timer-mode" id="timerModeLabel">📖 STUDY MODE</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-actions">
+        <button id="startTimerBtn" class="primary">▶ Start</button>
+        <button id="pauseTimerBtn">⏸ Pause</button>
+        <button id="resetTimerBtn">🔄 Reset</button>
+      </div>
+      <div class="small-note">Study: 25min · Break: 5min | Auto-switch after ring</div>
+    </div>
+
+    <!-- PROGRESS CHART (Full Width) -->
+    <div class="card full-width-card">
+      <h2><i>📊</i> Weekly Study Progress (minutes)</h2>
+      <canvas id="studyChart" width="800" height="300" style="max-height: 300px; width: 100%;"></canvas>
+    </div>
+  </div>
+  <footer>✨ Each completed study session adds 25 min to today's total & updates chart. Tasks & goals persist.</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
